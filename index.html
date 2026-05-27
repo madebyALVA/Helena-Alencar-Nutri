@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dra. Helena Alencar | Nutricionista Gestacional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #faf7f2;
+      --sand: #f0ead8;
+      --blush: #e8d5c4;
+      --rose: #c9a18a;
+      --terracotta: #b07a62;
+      --sage: #8fa98c;
+      --sage-light: #c8dbc5;
+      --text-dark: #2e2520;
+      --text-mid: #5c4f47;
+      --text-soft: #9a8a82;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,161,138,.18);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 24px rgba(176,122,98,.1); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+    .nav-logo span { font-weight: 300; font-style: italic; color: var(--text-mid); }
+
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-mid); text-decoration: none; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .nav-cta {
+      background: var(--terracotta); color: var(--white) !important;
+      padding: .55rem 1.4rem; border-radius: 100px;
+      font-size: .8rem !important; letter-spacing: .12em !important;
+      transition: background .2s, transform .2s !important;
+    }
+    .nav-cta:hover { background: var(--rose) !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100svh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 7vw;
+      position: relative;
+    }
+    .hero-left::before {
+      content: ''; position: absolute; top: 15%; right: -40px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: radial-gradient(circle, var(--sage-light) 0%, transparent 70%);
+      opacity: .45; pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--sage); font-weight: 500; margin-bottom: 1.4rem;
+    }
+    .hero-tag::before {
+      content: ''; display: block; width: 28px; height: 1px; background: var(--sage);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 4.8rem);
+      font-weight: 300; line-height: 1.08;
+      color: var(--text-dark);
+      margin-bottom: 1.6rem;
+    }
+    .hero-title em { font-style: italic; color: var(--terracotta); }
+
+    .hero-desc {
+      font-size: .95rem; line-height: 1.75;
+      color: var(--text-mid); max-width: 420px;
+      margin-bottom: 2.8rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--terracotta); color: var(--white);
+      padding: .85rem 2rem; border-radius: 100px;
+      font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+      font-weight: 500; text-decoration: none;
+      transition: background .25s, transform .25s, box-shadow .25s;
+      box-shadow: 0 6px 24px rgba(176,122,98,.25);
+    }
+    .btn-primary:hover {
+      background: #a3664e; transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(176,122,98,.35);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--rose); color: var(--terracotta);
+      padding: .83rem 2rem; border-radius: 100px;
+      font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+      font-weight: 500; text-decoration: none;
+      transition: background .25s, color .25s, transform .25s;
+    }
+    .btn-outline:hover {
+      background: var(--rose); color: var(--white); transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3.5rem;
+      padding-top: 2rem; border-top: 1px solid var(--blush);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 600; color: var(--terracotta);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--text-soft); margin-top: .2rem;
+    }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--sand) 0%, var(--blush) 100%);
+    }
+    .hero-right::after {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a18a' fill-opacity='0.08'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-illustration {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,.72); backdrop-filter: blur(20px);
+      border-radius: 2rem; padding: 3rem 2.5rem;
+      width: min(360px, 80%); text-align: center;
+      box-shadow: 0 24px 64px rgba(176,122,98,.15);
+      border: 1px solid rgba(255,255,255,.8);
+      position: relative; z-index: 1;
+      animation: floatCard 6s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-card-avatar {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage-light), var(--blush));
+      margin: 0 auto 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem;
+      box-shadow: 0 8px 24px rgba(143,169,140,.3);
+    }
+
+    .hero-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; color: var(--text-dark);
+    }
+    .hero-card-crn {
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-soft); margin-top: .3rem;
+    }
+    .hero-card-spec {
+      display: inline-block; margin-top: 1rem;
+      background: linear-gradient(135deg, var(--sage-light), var(--blush));
+      color: var(--text-mid); font-size: .78rem;
+      padding: .4rem 1rem; border-radius: 100px; font-weight: 500;
+    }
+
+    .hero-card-tags {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      justify-content: center; margin-top: 1.4rem;
+    }
+    .tag {
+      font-size: .7rem; padding: .3rem .85rem; border-radius: 100px;
+      background: var(--cream); color: var(--text-mid); font-weight: 500;
+      border: 1px solid var(--blush);
+    }
+
+    /* ── SECTION STYLES ── */
+    section { padding: 7rem 7vw; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--sage); font-weight: 500; margin-bottom: 1rem;
+    }
+    .section-label::after {
+      content: ''; display: block; width: 36px; height: 1px; background: var(--sage);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 300; line-height: 1.15; color: var(--text-dark);
+    }
+    .section-title em { font-style: italic; color: var(--terracotta); }
+
+    /* ── SOBRE ── */
+    #sobre {
+      background: var(--white);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+
+    .sobre-visual {
+      position: relative;
+    }
+    .sobre-bg-shape {
+      width: 100%; aspect-ratio: 4/5;
+      background: linear-gradient(160deg, var(--sand) 0%, var(--blush) 100%);
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sobre-icon { font-size: 8rem; opacity: .35; }
+    .sobre-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--terracotta); color: var(--white);
+      border-radius: 1.5rem; padding: 1.2rem 1.5rem;
+      text-align: center; box-shadow: 0 12px 32px rgba(176,122,98,.3);
+    }
+    .sobre-badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 600; line-height: 1;
+    }
+    .sobre-badge-text { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+
+    .sobre-content p {
+      font-size: .96rem; line-height: 1.8; color: var(--text-mid);
+      margin-bottom: 1.2rem;
+    }
+
+    .sobre-list { list-style: none; margin: 2rem 0; display: flex; flex-direction: column; gap: .8rem; }
+    .sobre-list li {
+      display: flex; align-items: flex-start; gap: .8rem;
+      font-size: .9rem; color: var(--text-mid); line-height: 1.6;
+    }
+    .sobre-list li::before {
+      content: '✦'; color: var(--sage); font-size: .7rem; margin-top: .25rem; flex-shrink: 0;
+    }
+
+    /* ── ESPECIALIDADE ── */
+    #especialidade {
+      background: var(--cream);
+    }
+
+    .espec-header { text-align: center; max-width: 600px; margin: 0 auto 4.5rem; }
+    .espec-header .section-label { justify-content: center; }
+    .espec-header .section-label::after { display: none; }
+    .espec-header .section-label::before { content: ''; display: block; width: 36px; height: 1px; background: var(--sage); }
+    .espec-header p { font-size: .95rem; color: var(--text-mid); line-height: 1.75; margin-top: 1rem; }
+
+    .espec-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+
+    .espec-card {
+      background: var(--white); border-radius: 1.5rem;
+      padding: 2.2rem; border: 1px solid var(--blush);
+      transition: transform .3s, box-shadow .3s;
+      position: relative; overflow: hidden;
+    }
+    .espec-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--sage));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .espec-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(176,122,98,.12); }
+    .espec-card:hover::before { transform: scaleX(1); }
+
+    .espec-icon { font-size: 2.2rem; margin-bottom: 1.2rem; }
+    .espec-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 600; color: var(--text-dark); margin-bottom: .6rem;
+    }
+    .espec-card p { font-size: .87rem; line-height: 1.75; color: var(--text-mid); }
+
+    /* ── AGENDAMENTO ── */
+    #agendamento {
+      background: linear-gradient(135deg, var(--text-dark) 0%, #3d2e28 100%);
+      color: var(--cream); position: relative; overflow: hidden;
+    }
+    #agendamento::before {
+      content: ''; position: absolute; top: -100px; right: -100px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,161,138,.15) 0%, transparent 70%);
+    }
+    #agendamento::after {
+      content: ''; position: absolute; bottom: -80px; left: -80px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(143,169,140,.1) 0%, transparent 70%);
+    }
+
+    .agend-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+    }
+
+    .agend-left .section-label { color: var(--sage-light); }
+    .agend-left .section-label::after { background: var(--sage-light); }
+    .agend-left .section-title { color: var(--cream); }
+    .agend-left p { font-size: .95rem; line-height: 1.8; color: rgba(250,247,242,.65); margin-top: 1.2rem; }
+
+    .agend-info { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .agend-info-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .agend-info-icon {
+      width: 42px; height: 42px; border-radius: .8rem;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .agend-info-text { font-size: .87rem; line-height: 1.65; color: rgba(250,247,242,.65); }
+    .agend-info-text strong { color: var(--cream); font-weight: 500; display: block; margin-bottom: .1rem; }
+
+    .agend-form {
+      background: rgba(255,255,255,.06); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,.1); border-radius: 2rem;
+      padding: 2.5rem;
+    }
+
+    .agend-form h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 400; color: var(--cream); margin-bottom: 1.8rem;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: .72rem; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(250,247,242,.5); margin-bottom: .5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12); border-radius: .8rem;
+      padding: .85rem 1.1rem; font-size: .9rem; color: var(--cream);
+      font-family: 'DM Sans', sans-serif; outline: none;
+      transition: border-color .2s, background .2s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(250,247,242,.3); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--rose); background: rgba(255,255,255,.1);
+    }
+    .form-group select option { background: #2e2520; color: var(--cream); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn-submit {
+      width: 100%; background: var(--terracotta); color: var(--white);
+      border: none; padding: 1rem; border-radius: .8rem;
+      font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
+      font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: background .25s, transform .2s;
+      margin-top: .5rem;
+    }
+    .btn-submit:hover { background: var(--rose); transform: translateY(-1px); }
+
+    /* ── CONTATO ── */
+    #contato {
+      background: var(--sand);
+      text-align: center;
+    }
+    #contato .section-label { justify-content: center; }
+    #contato .section-label::after { display: none; }
+    #contato .section-label::before { content: ''; display: block; width: 36px; height: 1px; background: var(--sage); }
+
+    .contato-sub { font-size: .97rem; color: var(--text-mid); line-height: 1.75; max-width: 480px; margin: 1rem auto 3.5rem; }
+
+    .contato-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 3.5rem; }
+
+    .contato-card {
+      background: var(--white); border-radius: 1.5rem;
+      padding: 1.8rem 2rem; min-width: 200px;
+      border: 1px solid var(--blush); text-align: center;
+      text-decoration: none; color: inherit;
+      transition: transform .3s, box-shadow .3s;
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    }
+    .contato-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(176,122,98,.12); }
+    .contato-card-icon {
+      width: 54px; height: 54px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+      margin-bottom: .3rem;
+    }
+    .contato-card-label { font-size: .67rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-soft); }
+    .contato-card-value { font-size: .92rem; font-weight: 500; color: var(--text-dark); }
+
+    .wpp-icon { background: #e8f5e9; }
+    .ig-icon  { background: linear-gradient(135deg, #fce4ec, #e3f2fd); }
+    .mail-icon { background: var(--sand); }
+    .loc-icon  { background: var(--blush); }
+    .crn-icon  { background: var(--sage-light); }
+
+    .whatsapp-cta {
+      display: inline-flex; align-items: center; gap: .75rem;
+      background: #25d366; color: var(--white);
+      padding: 1rem 2.2rem; border-radius: 100px;
+      font-size: .88rem; font-weight: 500; text-decoration: none;
+      box-shadow: 0 8px 28px rgba(37,211,102,.28);
+      transition: background .25s, transform .25s, box-shadow .25s;
+    }
+    .whatsapp-cta:hover {
+      background: #1ebe5d; transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(37,211,102,.36);
+    }
+    .whatsapp-cta svg { flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark); color: rgba(250,247,242,.5);
+      text-align: center; padding: 2rem 5vw;
+      font-size: .78rem; letter-spacing: .05em;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    footer a { color: var(--rose); text-decoration: none; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--text-dark); color: var(--cream);
+      padding: .9rem 2rem; border-radius: 100px; font-size: .85rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,.3); z-index: 999;
+      transition: transform .4s cubic-bezier(.22,1,.36,1), opacity .4s;
+      opacity: 0; pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 5rem 6vw 4rem; }
+
+      #sobre { grid-template-columns: 1fr; gap: 3rem; }
+      .sobre-visual { max-width: 340px; margin: 0 auto; }
+
+      .espec-grid { grid-template-columns: 1fr 1fr; }
+
+      .agend-inner { grid-template-columns: 1fr; gap: 3rem; }
+
+      nav ul { display: none; }
+
+      section { padding: 5rem 6vw; }
+    }
+
+    @media (max-width: 600px) {
+      .espec-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── ENTRANCE ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up:nth-child(2) { transition-delay: .1s; }
+    .fade-up:nth-child(3) { transition-delay: .2s; }
+    .fade-up:nth-child(4) { transition-delay: .3s; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Dra. Helena <span>Alencar</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#especialidade">Especialidade</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="#agendamento" class="nav-cta">Agendar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Nutrição Gestacional</span>
+    <h1 class="hero-title">
+      Nutrição que<br>
+      <em>transforma</em><br>
+      sua gestação
+    </h1>
+    <p class="hero-desc">
+      Cuidado nutricional especializado para que você e seu bebê vivam cada etapa da gravidez com saúde, energia e segurança.
+    </p>
+    <div class="hero-actions">
+      <a href="#agendamento" class="btn-primary">Agendar Consulta</a>
+      <a href="#sobre" class="btn-outline">Conheça a Dra.</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">+800</div>
+        <div class="stat-label">Gestantes atendidas</div>
+      </div>
+      <div>
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Anos de experiência</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Dedicação</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-illustration">
+      <div class="hero-card">
+        <div class="hero-card-avatar">🌿</div>
+        <div class="hero-card-name">Dra. Helena Alencar</div>
+        <div class="hero-card-crn">CRN · Nutricionista</div>
+        <div class="hero-card-spec">Nutrição Gestacional</div>
+        <div class="hero-card-tags">
+          <span class="tag">Pré-natal</span>
+          <span class="tag">Pós-parto</span>
+          <span class="tag">Amamentação</span>
+          <span class="tag">Saúde Materno-Infantil</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-visual fade-up">
+    <div class="sobre-bg-shape">
+      <span class="sobre-icon">🌸</span>
+    </div>
+    <div class="sobre-badge">
+      <div class="sobre-badge-num">8+</div>
+      <div class="sobre-badge-text">anos de atuação</div>
+    </div>
+  </div>
+
+  <div class="sobre-content">
+    <span class="section-label">Sobre mim</span>
+    <h2 class="section-title">Nutrição com<br><em>cuidado e propósito</em></h2>
+
+    <p style="margin-top:1.4rem">
+      Sou nutricionista especializada em saúde materno-infantil, com foco em nutrição gestacional e puerperal. Minha missão é garantir que cada mulher chegue ao parto bem nutrida, segura e confiante no cuidado que está tendo com seu bebê.
+    </p>
+    <p>
+      Formada e com especializações em Nutrição Clínica Materno-Infantil, atendo gestantes em todas as fases — do planejamento gestacional ao pós-parto — com um olhar integral que respeita a individualidade e os desejos de cada mãe.
+    </p>
+
+    <ul class="sobre-list">
+      <li>Graduação em Nutrição com especialização em Saúde Materno-Infantil</li>
+      <li>Atendimento personalizado e baseado em evidências científicas</li>
+      <li>Consultas presenciais em Apucarana–PR e modalidade online</li>
+      <li>Acompanhamento contínuo durante toda a gestação e amamentação</li>
+    </ul>
+
+    <a href="#agendamento" class="btn-primary" style="display:inline-block">Agende sua consulta</a>
+  </div>
+</section>
+
+<!-- ESPECIALIDADE -->
+<section id="especialidade">
+  <div class="espec-header fade-up">
+    <span class="section-label">Especialidade</span>
+    <h2 class="section-title">Nutrição para cada<br><em>fase da maternidade</em></h2>
+    <p>Do primeiro trimestre ao período de amamentação, ofereço suporte nutricional completo e individualizado.</p>
+  </div>
+
+  <div class="espec-grid">
+    <div class="espec-card fade-up">
+      <div class="espec-icon">🤰</div>
+      <h3>Nutrição Pré-natal</h3>
+      <p>Plano alimentar adaptado a cada trimestre para garantir o desenvolvimento saudável do bebê e o bem-estar da mãe, controlando náuseas, anemia e ganho de peso.</p>
+    </div>
+    <div class="espec-card fade-up">
+      <div class="espec-icon">🍼</div>
+      <h3>Amamentação</h3>
+      <p>Orientação nutricional específica para o período da amamentação, otimizando a qualidade do leite materno e acelerando a recuperação pós-parto.</p>
+    </div>
+    <div class="espec-card fade-up">
+      <div class="espec-icon">🌱</div>
+      <h3>Planejamento Gestacional</h3>
+      <p>Preparação nutricional antes da gravidez para aumentar as chances de concepção e garantir reservas adequadas de folato, ferro e outros micronutrientes essenciais.</p>
+    </div>
+    <div class="espec-card fade-up">
+      <div class="espec-icon">⚖️</div>
+      <h3>Controle de Peso</h3>
+      <p>Monitoramento saudável do ganho de peso gestacional conforme as recomendações do Ministério da Saúde, sem restrições prejudiciais.</p>
+    </div>
+    <div class="espec-card fade-up">
+      <div class="espec-icon">💊</div>
+      <h3>Suplementação</h3>
+      <p>Avaliação e orientação sobre suplementos necessários durante a gestação, como ácido fólico, ferro, vitamina D e ômega-3, de forma segura e individualizada.</p>
+    </div>
+    <div class="espec-card fade-up">
+      <div class="espec-icon">🩺</div>
+      <h3>Diabetes Gestacional</h3>
+      <p>Manejo nutricional do diabetes gestacional para manter glicemia controlada, garantindo saúde para mãe e bebê sem abrir mão do prazer alimentar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section id="agendamento">
+  <div class="agend-inner">
+    <div class="agend-left fade-up">
+      <span class="section-label">Agendar Consulta</span>
+      <h2 class="section-title">Vamos cuidar<br><em>juntas de você</em></h2>
+      <p>Preencha o formulário ou entre em contato diretamente pelo WhatsApp. Respondo em até 24 horas úteis.</p>
+
+      <div class="agend-info">
+        <div class="agend-info-item">
+          <div class="agend-info-icon">📍</div>
+          <div class="agend-info-text">
+            <strong>Endereço</strong>
+            Av. Curitiba, 1234 — Apucarana, PR
+          </div>
+        </div>
+        <div class="agend-info-item">
+          <div class="agend-info-icon">⏰</div>
+          <div class="agend-info-text">
+            <strong>Horário de atendimento</strong>
+            Segunda a Sexta: 8h – 18h<br>Sábado: 8h – 12h
+          </div>
+        </div>
+        <div class="agend-info-item">
+          <div class="agend-info-icon">💻</div>
+          <div class="agend-info-text">
+            <strong>Modalidades</strong>
+            Presencial e Online (teleconsulta)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agend-form fade-up">
+      <h3>Solicitar agendamento</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" id="f-nome" placeholder="Seu nome"/>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp</label>
+          <input type="tel" id="f-tel" placeholder="(43) 99999-9999"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="f-email" placeholder="seu@email.com"/>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Semanas de gestação</label>
+          <select id="f-semanas">
+            <option value="" disabled selected>Selecione</option>
+            <option>Pré-gestacional</option>
+            <option>1ª a 12ª semana</option>
+            <option>13ª a 27ª semana</option>
+            <option>28ª a 40ª semana</option>
+            <option>Pós-parto / Amamentação</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Modalidade</label>
+          <select id="f-modalidade">
+            <option value="" disabled selected>Selecione</option>
+            <option>Presencial</option>
+            <option>Online</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Mensagem (opcional)</label>
+        <textarea id="f-msg" placeholder="Conte um pouco sobre sua situação atual..."></textarea>
+      </div>
+
+      <button class="btn-submit" onclick="enviarAgendamento()">Enviar Solicitação →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <span class="section-label">Contato</span>
+  <h2 class="section-title" style="margin-bottom:.8rem">Fale <em>comigo</em></h2>
+  <p class="contato-sub">Estou aqui para responder suas dúvidas e te acompanhar nessa jornada tão especial.</p>
+
+  <div class="contato-grid">
+    <a href="https://wa.me/5543999999999" target="_blank" class="contato-card">
+      <div class="contato-card-icon wpp-icon">💬</div>
+      <div class="contato-card-label">WhatsApp</div>
+      <div class="contato-card-value">(43) 99999-9999</div>
+    </a>
+    <a href="https://instagram.com/dranuhelenaalencar" target="_blank" class="contato-card">
+      <div class="contato-card-icon ig-icon">📸</div>
+      <div class="contato-card-label">Instagram</div>
+      <div class="contato-card-value">@drahelenanutri</div>
+    </a>
+    <a href="mailto:contato@drahelenanutri.com.br" class="contato-card">
+      <div class="contato-card-icon mail-icon">✉️</div>
+      <div class="contato-card-label">E-mail</div>
+      <div class="contato-card-value">contato@drahelenanutri.com.br</div>
+    </a>
+    <div class="contato-card" style="cursor:default">
+      <div class="contato-card-icon loc-icon">📍</div>
+      <div class="contato-card-label">Clínica</div>
+      <div class="contato-card-value">Av. Curitiba, 1234 — Apucarana/PR</div>
+    </div>
+    <div class="contato-card" style="cursor:default">
+      <div class="contato-card-icon crn-icon">🏅</div>
+      <div class="contato-card-label">Registro Profissional</div>
+      <div class="contato-card-value">CRN-8 · XXXXX</div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/5543999999999?text=Olá%20Dra.%20Helena!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" class="whatsapp-cta">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    Fale comigo pelo WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Dra. Helena Alencar — Nutricionista Gestacional · CRN-8 XXXXX<br>
+  Av. Curitiba, 1234 — Apucarana, PR &nbsp;·&nbsp;
+  <a href="mailto:contato@drahelenanutri.com.br">contato@drahelenanutri.com.br</a></p>
+</footer>
+
+<div class="toast" id="toast">✅ Solicitação enviada! Entraremos em contato em breve.</div>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Intersection Observer for fade-up
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit (simulated)
+  function enviarAgendamento() {
+    const nome = document.getElementById('f-nome').value.trim();
+    const tel  = document.getElementById('f-tel').value.trim();
+    const sem  = document.getElementById('f-semanas').value;
+
+    if (!nome || !tel || !sem) {
+      alert('Por favor, preencha nome, WhatsApp e semanas de gestação.');
+      return;
+    }
+
+    // Build WhatsApp message
+    const email = document.getElementById('f-email').value.trim();
+    const mod   = document.getElementById('f-modalidade').value || 'a definir';
+    const msg   = document.getElementById('f-msg').value.trim();
+
+    const text = encodeURIComponent(
+      `Olá Dra. Helena! 🌿\n\n` +
+      `Gostaria de agendar uma consulta:\n` +
+      `• Nome: ${nome}\n` +
+      `• WhatsApp: ${tel}\n` +
+      (email ? `• E-mail: ${email}\n` : '') +
+      `• Gestação: ${sem}\n` +
+      `• Modalidade: ${mod}\n` +
+      (msg ? `• Mensagem: ${msg}\n` : '')
+    );
+
+    window.open(`https://wa.me/5543999999999?text=${text}`, '_blank');
+    showToast();
+  }
+
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>
